@@ -21,13 +21,3 @@ void delay_milliseconds(unsigned int ms)
 	T0TCR|=(1<<1);
 	T0TCR=0x00;
 }
-
-void delay_microseconds(unsigned int mus)
-{
-	T0PR=15-1;
-	T0TCR=0x01;
-	while(T0TC<mus);
-	T0TCR|=(1<<1);
-	T0TCR=0x00;
-}
-
