@@ -62,7 +62,7 @@ int main()
 		}
 
 		else if(strcmp((char *)rxBuffer,"MOTOR_DIR=0")==0){//Forward Direction
-				IOCLR0|=IN1|IN2;
+				IOCLR0=IN1|IN2;
 				IOSET0=IN1;
 				IOCLR0=IN2;
 				LCD_COMMAND(0x01);
@@ -71,9 +71,9 @@ int main()
 				LCD_STR("Forward");
 		}
 		else if(strcmp((char *)rxBuffer,"MOTOR_DIR=1")==0){//Reverse Direction
-				IOCLR0|=IN1|IN2;
-				IOSET0=IN1;
-				IOCLR0=IN2;
+				IOCLR0=IN1|IN2;
+				IOCLR0=IN1;
+				IOSET0=IN2;
 				LCD_COMMAND(0x01);
 				LCD_STR("Motor Direction:");
 				LCD_COMMAND(0xc0);
