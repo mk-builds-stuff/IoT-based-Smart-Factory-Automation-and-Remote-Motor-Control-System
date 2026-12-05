@@ -1,7 +1,7 @@
 #include<LPC21XX.H>
 #include "delay.h"
 
-#define Lcd_d 0xF<<14
+#define Lcd_d 0xF<<4
 #define RS 1<<8
 #define E 1<<9
 
@@ -26,7 +26,7 @@ void LCD_COMMAND(unsigned char cmd)
 {
 	//Upper nibble
 	IOCLR0=Lcd_d;
-	IOSET0=(cmd&0xF0)<<10;
+	IOSET0=(cmd&0xF0)>>4;
 	IOCLR0=RS;//RS=0 (Command Register)
 	IOSET0=E;
 	delay_milliseconds(2);
@@ -34,7 +34,7 @@ void LCD_COMMAND(unsigned char cmd)
 	
 	//Lower nibble
 	IOCLR0=Lcd_d;
-	IOSET0=(cmd&0x0F)<<14;
+	IOSET0=(cmd&0x0F)<<4;
 	IOCLR0=RS;//RS=0 (Command Register)
 	IOSET0=E;
 	delay_milliseconds(2);
@@ -44,7 +44,7 @@ void LCD_COMMAND(unsigned char cmd)
 void LCD_DATA(unsigned char data)
 {
 	IOCLR0=Lcd_d;
-	IOSET0=(data&0xF0)<<10;
+	IOSET0=(data&0xF0)>>4;
 	IOSET0=RS;//RS=1 (Data Register)
 	IOSET0=E;
 	delay_milliseconds(2);
@@ -52,7 +52,7 @@ void LCD_DATA(unsigned char data)
 	
 	//Lower nibble
 	IOCLR0=Lcd_d;
-	IOSET0=(data&0x0F)<<14;
+	IOSET0=(data&0x0F)<<4;
 	IOSET0=RS;//RS=1 (Data Register)
 	IOSET0=E;
 	delay_milliseconds(2);
@@ -110,16 +110,23 @@ void LCD_STR_L1(unsigned char *str)
 
 void LCD_SCROLL_TITLE(void)
 {
-    unsigned char i;
+    const unsigned char title[]="IoT-based Smart Factory Automation and Remote Motor Control System";
 
-    LCD_COMMAND(0x80);//1st line
+    int start,col,index;
+    int len=sizeof(title)-1;
 
-    LCD_STR_L1("IoT-based Smart Factory Automation and Remote Motor Control System");
+    for(start=-16;start<len;start++){
+        LCD_COMMAND(0x80);//1st row
 
-    for(i=0;i<85;i++){//69 chars + 16
-			
-        LCD_COMMAND(0x18);//Shift display left
+        for(col=0;col<16;col++){
+            index = start+col;
+
+            if(index>=0 && index<len)
+                LCD_DATA(title[index]);
+            else
+                LCD_DATA(' ');
+        }
         delay_milliseconds(200);
     }
-    LCD_COMMAND(0x01); //Clear display
+    LCD_COMMAND(0x01);
 }
