@@ -15,7 +15,7 @@ void LCD_FLOAT(float);
 //4 bit LCD
 void LCD_INIT(void)
 {
-	IODIR0 |= Lcd_d | RS | E;//To set P0.0 to P0.9 as output pins
+	IODIR0 |= Lcd_d | RS | E;//To set as output pins
 	LCD_COMMAND(0x01);//To clear the display
 	LCD_COMMAND(0x02);//To return the cursor to home position
 	LCD_COMMAND(0x0c);//Display ON curser OFF
