@@ -111,7 +111,8 @@ void LCD_STR_L1(unsigned char *str)
 void LCD_SCROLL_TITLE(void)
 {
     const unsigned char title[]="IoT-based Smart Factory Automation and Remote Motor Control System";
-
+		
+		//Software scrolling
     int start,col,index;
     int len=sizeof(title)-1;
 
