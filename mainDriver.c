@@ -32,14 +32,9 @@ int main()
     }
 		
 		else if(strcmp((char *)rxBuffer,"MOTOR_RUN=1")==0){
-			if(IOPIN0 & IN1){
-				IOSET0=IN1;
-				IOCLR0=IN2;
-			}
-			else{
-				IOCLR0=IN1;
-        IOSET0=IN2;
-			}
+			IOSET0=IN1;
+			IOCLR0=IN2;
+			
 			LCD_COMMAND(0x01);
 			LCD_STR("Motor Status:");
 			LCD_COMMAND(0xc0);
